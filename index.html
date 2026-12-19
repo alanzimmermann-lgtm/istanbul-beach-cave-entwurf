@@ -180,10 +180,94 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
 @media(max-width:860px){.cols{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.cols{grid-template-columns:1fr}}
 
+/* animated icons */
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:760px;margin:40px auto 0}
+.ico{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;text-decoration:none;color:var(--soft);font:500 13px var(--sans);text-transform:uppercase;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.ico:hover,.ico:focus-visible{color:var(--navy);border-color:var(--gold)}
+:root[data-theme=dark] .ico:hover{color:#fff}
+.ico svg{width:84px;height:84px;overflow:visible;filter:drop-shadow(0 8px 10px rgba(6,47,91,.18));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.ico:hover svg,.ico.pop svg{transform:translateY(-6px) scale(1.1)}
+.ico svg *{transform-box:fill-box}
+.torch .flame{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
+.torch .f2{transform-origin:50% 100%;animation:flick2 1.1s ease-in-out infinite}
+.torch .glow{transform-origin:center;animation:glow 2.4s ease-in-out infinite}
+.torch .sp{opacity:0}
+.torch:hover .flame,.torch.pop .flame{animation-duration:.5s}
+.torch:hover .sp,.torch.pop .sp{animation:spark 1.2s ease-out infinite}
+.torch .s2{animation-delay:.4s!important}.torch .s3{animation-delay:.8s!important}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.96,1.06) skewX(2deg)}50%{transform:scale(1.03,.95) skewX(-2deg)}75%{transform:scale(.98,1.04) skewX(1deg)}}
+@keyframes flick2{0%,100%{transform:scale(1)}50%{transform:scale(.9,1.12)}}
+@keyframes glow{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes spark{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.prawn .ant{transform-origin:100% 100%;animation:sway 3s ease-in-out infinite}
+.prawn .body{transform-origin:50% 70%}
+.prawn .tail{transform-origin:0 0}
+.prawn:hover .body,.prawn.pop .body{animation:hop .9s cubic-bezier(.3,1.5,.5,1)}
+.prawn:hover .tail,.prawn.pop .tail{animation:flap .3s ease-in-out 3}
+.prawn:hover .ant,.prawn.pop .ant{animation-duration:.6s}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-12px) rotate(-8deg)}70%{transform:translateY(2px) rotate(3deg)}100%{transform:none}}
+@keyframes flap{50%{transform:rotate(18deg)}}
+.tea .steam path{stroke-dasharray:30;stroke-dashoffset:30;animation:steam 2.8s ease-in-out infinite}
+.tea .st2{animation-delay:.5s!important}.tea .st3{animation-delay:1s!important}
+.tea:hover .steam path,.tea.pop .steam path{animation-duration:1.4s}
+.tea .lokum{transform-origin:50% 100%}
+.tea:hover .lokum,.tea.pop .lokum{animation:hop .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes steam{0%{stroke-dashoffset:30;opacity:0}30%{opacity:.8}100%{stroke-dashoffset:-30;opacity:0}}
+.cave .wave{animation:wave 3s linear infinite}.cave .w2{animation-duration:4.5s;animation-direction:reverse}
+.cave .sun{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.cave:hover .sun,.cave.pop .sun{transform:translateY(-16px)}
+.cave .lamp{animation:lamp 2s ease-in-out infinite}
+.cave .vine{transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+@keyframes wave{to{transform:translateX(-12px)}}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.55}}
+@media(max-width:560px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.ico svg{width:72px;height:72px}}
+
+/* lobster CTA */
+.btn.gold{position:relative;overflow:hidden;padding-left:14px;transition:background .25s,color .25s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.btn.gold:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(201,162,77,.45)}
+.btn.gold::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 4.5s 2s ease-in-out infinite}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.lob{width:30px;height:30px;margin:-6px 0;overflow:visible;flex:none}
+.lob *{transform-box:fill-box}
+.lob .cl{transform-origin:50% 100%;animation:pinchIdle 4.5s ease-in-out infinite}
+.lob .cr{transform-origin:50% 100%;animation:pinchIdle 4.5s .12s ease-in-out infinite}
+.lob .jaw{transform-origin:0 100%}
+.lob .tl{transform-origin:50% 0;animation:tailIdle 4.5s ease-in-out infinite}
+.lob .an{transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+.btn.gold:hover .cl{animation:waveL .5s ease-in-out infinite}
+.btn.gold:hover .cr{animation:waveR .5s .1s ease-in-out infinite}
+.btn.gold:hover .jaw{animation:snap .25s ease-in-out infinite}
+.btn.gold:hover .lob{animation:scuttle .5s ease-in-out infinite}
+@keyframes pinchIdle{0%,80%,100%{transform:none}85%{transform:rotate(-14deg)}90%{transform:rotate(6deg)}}
+@keyframes tailIdle{0%,80%,100%{transform:none}88%{transform:scaleY(.85)}}
+@keyframes waveL{50%{transform:rotate(-22deg)}}
+@keyframes waveR{50%{transform:rotate(22deg)}}
+@keyframes snap{50%{transform:rotate(-28deg)}}
+@keyframes scuttle{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-4deg)}75%{transform:translateX(2px) rotate(4deg)}}
+
+/* heading animation */
+.sw .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin-bottom:-.12em}
+.sw .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);opacity:0;filter:blur(6px);transition:transform 1.1s cubic-bezier(.2,.75,.1,1),opacity 1.1s ease,filter 1.1s ease;transition-delay:calc(var(--i)*80ms + var(--d,0ms))}
+.sw.in .w>span{transform:none;opacity:1;filter:none}
+.hero h1 em .w>span{background:linear-gradient(100deg,#c9a24d 0%,#c9a24d 35%,#f6e3a8 50%,#c9a24d 65%,#c9a24d 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s 2.2s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+.eyebrow.fx{opacity:0;letter-spacing:.35em;transition:opacity 1s ease,letter-spacing 1.4s cubic-bezier(.2,.75,.1,1)}
+.eyebrow.fx.in{opacity:1;letter-spacing:normal}
+.rule{transform:scaleX(0);transform-origin:left;transition:transform 1s .5s cubic-bezier(.2,.75,.1,1)}
+.center .rule{transform-origin:center}
+.rule.in{transform:none}
+.hero .up{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+.hero.go .up{opacity:1;transform:none}
+.hero.go p.up{transition-delay:.9s}.hero.go .cta.up{transition-delay:1.1s}
+.gallery{scroll-behavior:smooth}
+.gal-bar{height:2px;background:rgba(6,47,91,.12);margin:18px auto 0;max-width:1140px;width:calc(100% - 40px);overflow:hidden}
+.gal-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.gal-bar i.run{width:100%;transition:width 4s linear}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.slides img{transform:none}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.slides img{transform:none}.reveal,.hero .up,.eyebrow.fx{opacity:1;transform:none;letter-spacing:normal}.sw .w>span{transform:none;opacity:1;filter:none}.rule{transform:none}html,.gallery{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -218,8 +302,8 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
   <div class="wrap in">
     <p class="eyebrow">Taste of Türkiye · Shanzu Beach, Mombasa</p>
     <h1>Istanbul <em>Beach Cave</em></h1>
-    <p>Authentic Turkish cuisine, served inside an ancient coral cave on the shores of the Indian Ocean. The only beach cave restaurant on Kenya's North Coast.</p>
-    <div class="cta">
+    <p class="up">Authentic Turkish cuisine, served inside an ancient coral cave on the shores of the Indian Ocean. The only beach cave restaurant on Kenya's North Coast.</p>
+    <div class="cta up">
       <a class="btn" href="#menu">View menu</a>
       <a class="btn gold" href="https://wa.me/254110121487" target="_blank" rel="noopener">Book a table</a>
     </div>
@@ -258,6 +342,90 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
   <div class="wrap center">
     <p class="eyebrow">Experience Istanbul</p>
     <h2 class="sec-h">Explore our menu</h2>
+    <div class="icons" id="icons">
+      <a class="ico torch" href="#story">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="gGlow"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+            <linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset=".5" stop-color="#b47a46"/><stop offset="1" stop-color="#6e4424"/></linearGradient>
+            <linearGradient id="gCup" x1="0" x2="1"><stop offset="0" stop-color="#5b4a3a"/><stop offset=".45" stop-color="#c9a24d"/><stop offset="1" stop-color="#4a3a2c"/></linearGradient>
+            <linearGradient id="gF1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8481c"/><stop offset=".6" stop-color="#f7941d"/><stop offset="1" stop-color="#ffd25a"/></linearGradient>
+            <linearGradient id="gF2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#fff3b0"/></linearGradient>
+          </defs>
+          <circle class="glow" cx="60" cy="40" r="38" fill="url(#gGlow)"/>
+          <path d="M53 62h14l-3 50a4 4 0 0 1-8 0z" fill="url(#gWood)"/>
+          <path d="M44 52h32l-5 14H49z" fill="url(#gCup)"/>
+          <rect x="43" y="49" width="34" height="5" rx="2.5" fill="#d9b765"/>
+          <g class="flame">
+            <path class="f1" d="M60 6c6 12 18 18 16 32-1 9-8 13-16 13s-16-4-16-13c0-8 5-11 8-17 1 5 3 7 5 8-1-8 0-15 3-23z" fill="url(#gF1)"/>
+            <path class="f2" d="M60 22c4 8 10 11 9 19-1 5-4 8-9 8s-9-3-9-8c0-5 3-7 5-11 1 3 2 4 3 5 0-5 0-9 1-13z" fill="url(#gF2)"/>
+          </g>
+          <circle class="sp s1" cx="52" cy="14" r="1.6" fill="#ffd25a"/><circle class="sp s2" cx="69" cy="10" r="1.3" fill="#ffb02e"/><circle class="sp s3" cx="61" cy="4" r="1.1" fill="#fff3b0"/>
+        </svg>
+        <span>Fire &amp; grill</span>
+      </a>
+      <a class="ico prawn" href="#menu">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="gPr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb07a"/><stop offset=".5" stop-color="#f26b3a"/><stop offset="1" stop-color="#c4401f"/></linearGradient>
+            <linearGradient id="gPl" x1="0" x2="1"><stop offset="0" stop-color="#f7f2ea"/><stop offset="1" stop-color="#d9d0c3"/></linearGradient>
+          </defs>
+          <ellipse cx="60" cy="100" rx="40" ry="8" fill="url(#gPl)"/>
+          <ellipse cx="60" cy="98" rx="30" ry="4" fill="#efe6d8"/>
+          <g class="body">
+            <g class="ant"><path d="M44 40C30 30 22 14 26 6" stroke="#c4401f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M47 38C40 24 42 10 50 4" stroke="#c4401f" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+            <path d="M42 46c4-10 18-14 30-10 14 5 22 18 20 32-1 9-7 16-15 19l-6-9c5-2 8-6 8-11 1-8-4-15-12-17-7-2-14 0-18 5z" fill="url(#gPr)"/>
+            <path d="M58 37c3 4 4 9 3 13M68 39c2 5 2 10 0 15M77 45c1 5 0 10-3 14M84 55c0 5-2 9-6 12" stroke="#b3381a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+            <g class="tail"><path d="M71 87l-8 12 10-3 6 6 2-12z" fill="#e2552b"/></g>
+            <circle cx="47" cy="44" r="3.2" fill="#2a1a12"/><circle cx="46" cy="43" r="1" fill="#fff"/>
+            <path d="M52 56l-6 8M58 60l-5 9M64 63l-3 9" stroke="#e2552b" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <path class="lemon" d="M86 92a10 10 0 0 1 20 0z" fill="#f5d33b"/><path d="M88 92a8 8 0 0 1 16 0" fill="#fbe98a"/>
+        </svg>
+        <span>Seafood</span>
+      </a>
+      <a class="ico tea" href="#menu">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="gTea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0552a"/><stop offset="1" stop-color="#8f2410"/></linearGradient>
+            <linearGradient id="gGl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+            <linearGradient id="gSau" x1="0" x2="1"><stop offset="0" stop-color="#9c7a2e"/><stop offset=".5" stop-color="#e6c573"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+          </defs>
+          <g class="steam" fill="none" stroke="#c9a24d" stroke-width="3" stroke-linecap="round" opacity=".7">
+            <path class="st1" d="M50 34c-6-7 6-11 0-19"/><path class="st2" d="M60 32c-6-7 6-11 0-19"/><path class="st3" d="M70 34c-6-7 6-11 0-19"/>
+          </g>
+          <ellipse cx="60" cy="98" rx="34" ry="8" fill="url(#gSau)"/>
+          <path d="M40 40h40c0 10-8 16-8 26s9 14 7 24c-2 6-36 6-38 0-2-10 7-14 7-24S40 50 40 40z" fill="url(#gTea)"/>
+          <path d="M40 40h40c0 10-8 16-8 26s9 14 7 24c-2 6-36 6-38 0-2-10 7-14 7-24S40 50 40 40z" fill="url(#gGl)"/>
+          <ellipse cx="60" cy="40" rx="20" ry="3.5" fill="#f08a4b"/>
+          <path d="M46 48c2 6 3 10 1 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6" fill="none"/>
+          <g class="lokum"><rect x="84" y="84" width="11" height="11" rx="2" fill="#f2a7b8"/><rect x="88" y="80" width="11" height="11" rx="2" fill="#f7c6d0"/></g>
+        </svg>
+        <span>Turkish tea</span>
+      </a>
+      <a class="ico cave" href="#gallery">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#f58a5c"/></linearGradient>
+            <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fb3"/><stop offset="1" stop-color="#0d4f78"/></linearGradient>
+            <linearGradient id="gRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c3a0"/><stop offset=".6" stop-color="#a8865c"/><stop offset="1" stop-color="#6f5436"/></linearGradient>
+            <clipPath id="cArch"><path d="M30 100V62c0-20 13-34 30-34s30 14 30 34v38z"/></clipPath>
+          </defs>
+          <g clip-path="url(#cArch)">
+            <rect x="20" y="20" width="80" height="90" fill="url(#gSky)"/>
+            <circle class="sun" cx="60" cy="78" r="11" fill="#fff2c4"/>
+            <rect x="20" y="78" width="80" height="30" fill="url(#gSea)"/>
+            <path class="wave w1" d="M14 84q6-3 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0" stroke="#bfe6f2" stroke-width="2" fill="none"/>
+            <path class="wave w2" d="M8 92q6-3 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0" stroke="#8fd0e6" stroke-width="2" fill="none"/>
+          </g>
+          <path d="M8 108V58C8 26 30 8 60 8s52 18 52 50v50H90V62c0-20-13-34-30-34S30 42 30 62v46z" fill="url(#gRock)"/>
+          <path d="M22 40c4-6 9-10 15-12M86 26c6 3 11 8 14 14M14 70c3 2 6 2 9 0M98 76c2 2 5 2 8 0" stroke="#6f5436" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+          <g class="vine"><path d="M44 30c-2 8 2 12-1 20" stroke="#3f8a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="43" cy="50" r="3.5" fill="#56a85f"/><circle cx="45" cy="40" r="3" fill="#6cbf73"/></g>
+          <path class="lamp" d="M76 30v8" stroke="#6f5436" stroke-width="1.5"/><circle class="lamp" cx="76" cy="42" r="4" fill="#ffd25a"/>
+        </svg>
+        <span>Cave dining</span>
+      </a>
+    </div>
     <div class="cards">
       <a class="card reveal" href="#menu"><div class="ph"><img src="img/grill.webp" alt="Adana kebab and lamb chops with rice and grilled peppers" loading="lazy"></div><div class="tx"><h3>From the grill</h3><p>Adana, İskender and lamb, straight off the charcoal.</p><small>View menu ›</small></div></a>
       <a class="card reveal" href="#menu"><div class="ph"><img src="img/seafood.webp" alt="Grilled prawns, calamari and vegetables" loading="lazy"></div><div class="tx"><h3>From the ocean</h3><p>Lobster, prawns and red snapper from the Kenyan coast.</p><small>View menu ›</small></div></a>
@@ -318,6 +486,7 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
     <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
   </div>
   <div class="gallery" id="gal"></div>
+  <div class="gal-bar" aria-hidden="true"><i id="galBar"></i></div>
 </section>
 
 <section class="moments">
@@ -390,16 +559,72 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
   ];
   const gal=document.getElementById('gal');
   gal.innerHTML=photos.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-  const step=d=>{const w=gal.querySelector('figure').offsetWidth+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
-  document.getElementById('prev').onclick=()=>step(-1);
-  document.getElementById('next').onclick=()=>step(1);
-  gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar=document.getElementById('galBar');
+  const atEnd=()=>gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-8;
+  const step=d=>{
+    const w=gal.querySelector('figure').offsetWidth+16;
+    if(d>0&&atEnd())gal.scrollTo({left:0});
+    else if(d<0&&gal.scrollLeft<8)gal.scrollTo({left:gal.scrollWidth});
+    else gal.scrollBy({left:d*w});
+  };
+  let gTimer,gVisible=false,gHold=false,gResume;
+  const tick=()=>{bar.classList.remove('run');void bar.offsetWidth;if(gVisible&&!gHold&&!reduce)bar.classList.add('run')};
+  const gRun=()=>{clearInterval(gTimer);tick();if(reduce)return;gTimer=setInterval(()=>{if(gVisible&&!gHold){step(1);tick()}},4000)};
+  const hold=()=>{gHold=true;bar.classList.remove('run');clearTimeout(gResume)};
+  const release=(ms=2500)=>{clearTimeout(gResume);gResume=setTimeout(()=>{gHold=false;gRun()},ms)};
+  document.getElementById('prev').onclick=()=>{step(-1);hold();release(6000)};
+  document.getElementById('next').onclick=()=>{step(1);hold();release(6000)};
+  gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){step(-1);hold();release(6000)}if(e.key==='ArrowRight'){step(1);hold();release(6000)}});
+  gal.addEventListener('mouseenter',hold);gal.addEventListener('mouseleave',()=>release(1200));
+  gal.addEventListener('touchstart',hold,{passive:true});gal.addEventListener('touchend',()=>release(6000));
+  const gio=new IntersectionObserver(es=>{gVisible=es[0].isIntersecting;if(gVisible)gRun();else clearInterval(gTimer)},{threshold:.3});
+  gio.observe(gal);
+
+  const LOB=`<svg class="lob" viewBox="0 0 40 40" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#b3260f"/></linearGradient></defs>
+    <g class="an" stroke="#b3260f" stroke-width="1" fill="none" stroke-linecap="round"><path d="M18 14C14 8 8 6 4 7"/><path d="M22 14c4-6 10-8 14-7"/></g>
+    <g stroke="#b3260f" stroke-width="1.4" stroke-linecap="round"><path d="M16 21l-5 2M16 24l-5 3M24 21l5 2M24 24l5 3"/></g>
+    <g class="cl"><path d="M17 17l-5-6" stroke="#c8361a" stroke-width="2.2" stroke-linecap="round"/><path d="M12 11c-5-1-7-6-4-9 1 3 3 4 5 4z" fill="url(#lg)"/><path class="jaw" d="M12 11c-1-3 0-6 3-7-1 3 0 5 1 6z" fill="#e2552b"/></g>
+    <g class="cr"><path d="M23 17l5-6" stroke="#c8361a" stroke-width="2.2" stroke-linecap="round"/><path d="M28 11c5-1 7-6 4-9-1 3-3 4-5 4z" fill="url(#lg)"/><path class="jaw" d="M28 11c1-3 0-6-3-7 1 3 0 5-1 6z" fill="#e2552b"/></g>
+    <ellipse cx="20" cy="21" rx="5" ry="7" fill="url(#lg)"/>
+    <circle cx="18" cy="15.5" r="1" fill="#2a1a12"/><circle cx="22" cy="15.5" r="1" fill="#2a1a12"/>
+    <g class="tl"><path d="M16.5 27h7l-1 3h-5zM17.5 30h5l-.8 3h-3.4zM18 33h4l2 4h-8z" fill="url(#lg)"/></g>
+  </svg>`;
+  document.querySelectorAll('.btn.gold').forEach(b=>b.insertAdjacentHTML('afterbegin',LOB));
+
+  const icons=document.getElementById('icons');
+  const iio=new IntersectionObserver(es=>{if(es[0].isIntersecting){[...icons.children].forEach((a,k)=>setTimeout(()=>{a.classList.add('pop');setTimeout(()=>a.classList.remove('pop'),1400)},k*250));iio.disconnect()}},{threshold:.6});
+  if(!reduce)iio.observe(icons);
+
+  const split=el=>{
+    let i=0;const nodes=[...el.childNodes];el.textContent='';
+    nodes.forEach(n=>{
+      const host=n.nodeType===1?n.cloneNode(false):null;
+      n.textContent.split(/(\s+)/).forEach(w=>{
+        if(!w)return;
+        if(/^\s+$/.test(w)){(host||el).appendChild(document.createTextNode(' '));return}
+        const o=document.createElement('span');o.className='w';
+        const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=w;
+        o.appendChild(s);(host||el).appendChild(o);
+      });
+      if(host)el.appendChild(host);
+    });
+    el.classList.add('sw');
+  };
+  document.querySelectorAll('h1,h2,.card h3,.moment h3').forEach(split);
+  document.querySelectorAll('.eyebrow').forEach(e=>e.classList.add('fx'));
+  const hero=document.getElementById('home');
+  const hh=hero.querySelector('h1'),he=hero.querySelector('.eyebrow');
+  hh.style.setProperty('--d','350ms');
+  requestAnimationFrame(()=>setTimeout(()=>{hero.classList.add('go');he.classList.add('in');hh.classList.add('in')},150));
+  const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hio.unobserve(e.target)}}),{threshold:.3,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.sw,.eyebrow.fx,.rule').forEach(el=>{if(!hero.contains(el))hio.observe(el)});
 
   const imgs=[...document.querySelectorAll('#slides img')],dots=document.getElementById('dots');
   let cur=0,timer;
   dots.innerHTML=imgs.map((_,i)=>`<button aria-label="Show photo ${i+1}"${i?'':' class="on"'}></button>`).join('');
   const show=i=>{imgs[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=(i+imgs.length)%imgs.length;imgs[cur].classList.add('on');dots.children[cur].classList.add('on')};
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const run=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>show(cur+1),6000)};
   [...dots.children].forEach((b,i)=>b.onclick=()=>{show(i);run()});
   run();
