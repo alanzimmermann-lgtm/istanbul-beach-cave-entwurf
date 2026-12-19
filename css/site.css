@@ -390,3 +390,4 @@ form.card-f .btn{margin-top:24px;cursor:pointer;font-family:var(--sans)}
   .icons{gap:6px;margin-top:28px}
   .ico{font-size:12px}
 }
+@media(prefers-reduced-motion:reduce){.wa .badge{transform:none}}
