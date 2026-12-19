@@ -46,12 +46,12 @@ nav a:hover,nav a.on{color:var(--gold);opacity:1}
 }
 
 /* hero */
-.hero{position:relative;height:min(100svh,900px);min-height:560px;margin-top:-72px;color:#fff;overflow:hidden;background:var(--navy2)}
+.hero{position:relative;min-height:max(560px,min(100svh,900px));margin-top:-72px;color:#fff;overflow:hidden;background:var(--navy2)}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 9s linear}
 .slides img.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,31,61,.78) 0%,rgba(4,31,61,.35) 55%,rgba(4,31,61,0) 85%),linear-gradient(180deg,rgba(4,31,61,.5) 0%,rgba(4,31,61,0) 35%,rgba(4,31,61,.7) 100%)}
 .hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:90px}
+.hero .in{position:relative;z-index:2;min-height:inherit;padding-top:150px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:90px}
 .hero h1{font-size:clamp(46px,9vw,108px);letter-spacing:-.01em}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero p{max-width:560px;font-size:19px;margin:18px 0 30px;color:#f4efe9}
@@ -296,7 +296,7 @@ a.logo-f:hover .em{animation-duration:1s}
 .evt-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .evt-pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .evt-pics img:last-child{margin-top:48px}
-.hero.sub{height:min(78svh,720px);min-height:520px}
+.hero.sub{min-height:max(560px,min(82svh,760px))}
 .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
 .type{position:relative;min-height:340px;color:#fff;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none}
 .type img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
@@ -352,3 +352,34 @@ form.card-f .btn{margin-top:24px;cursor:pointer;font-family:var(--sans)}
 .done .btn.solid{color:#fff}
 @media(max-width:860px){.inq{grid-template-columns:1fr}}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}form.card-f{padding:24px}}
+
+/* mobile polish */
+@media(max-width:600px){
+  .draft{font-size:11px;padding:6px 10px}
+  section{padding:72px 0}
+  .hero .in{padding-bottom:70px;padding-top:130px}
+  .hero p{font-size:17px}
+  .hero .cta .btn{flex:1 1 auto;justify-content:center}
+  .dots{bottom:22px}
+  .facts b{font-size:24px}
+  .facts div div{padding:16px 6px}
+  .stack-img img:last-child{bottom:-24px;border-width:5px}
+  .split{gap:48px}
+  .menu h3{font-size:23px}
+  .item{flex-wrap:wrap}
+  .film .in{padding:80px 20px}
+  .gallery figure{width:82vw}
+  .moment{min-height:300px}
+  .moment h3{font-size:28px}
+  .rev{padding:24px}
+  .rev p{font-size:19px}
+  .score b{font-size:46px}
+  .closing{padding:96px 0}
+  .wa{right:14px;bottom:14px;height:54px;min-width:54px}
+  .wa .ic{width:54px;height:54px}
+  .wa::before,.wa::after{width:54px;height:54px}
+  .evt-pics img:last-child{margin-top:28px}
+  .types{gap:14px}
+  .icons{gap:6px;margin-top:28px}
+  .ico{font-size:12px}
+}
