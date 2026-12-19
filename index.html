@@ -133,7 +133,7 @@ section{padding:96px 0}
 .arrows button{width:48px;height:48px;border:1px solid var(--navy);background:none;color:var(--navy);font-size:20px;cursor:pointer}
 :root[data-theme=dark] .arrows button{border-color:#fff;color:#fff}
 .arrows button:hover{background:var(--navy);color:#fff}
-.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding:0 max(20px,calc((100vw - 1180px)/2 + 20px)) 14px;scrollbar-width:thin}
+.gallery{display:flex;gap:16px;overflow-x:auto;margin-top:40px;padding:0 max(20px,calc((100vw - 1180px)/2 + 20px)) 14px;scrollbar-width:thin}
 .gallery figure{flex:0 0 auto;width:min(78vw,560px);margin:0;scroll-snap-align:center;position:relative}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .gallery figcaption{font:500 12px var(--sans);text-transform:uppercase;color:var(--soft);padding-top:10px}
@@ -265,7 +265,6 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
 .hero .up{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
 .hero.go .up{opacity:1;transform:none}
 .hero.go p.up{transition-delay:2.1s}.hero.go .cta.up{transition-delay:2.4s}
-.gallery{scroll-behavior:smooth}
 .gal-bar{height:2px;background:rgba(6,47,91,.12);margin:18px auto 0;max-width:1140px;width:calc(100% - 40px);overflow:hidden}
 .gal-bar i{display:block;height:100%;width:0;background:var(--gold)}
 .gal-bar i.run{width:100%;transition:width 4s linear}
@@ -284,7 +283,7 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
 @keyframes pop{to{transform:scale(1)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.slides img{transform:none}.reveal,.hero .up,.eyebrow.fx{opacity:1;transform:none;letter-spacing:normal}.sw .w>span{transform:none;opacity:1;filter:none}.rule{transform:none}.hero h1::after{width:120px}html,.gallery{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.slides img{transform:none}.reveal,.hero .up,.eyebrow.fx{opacity:1;transform:none;letter-spacing:normal}.sw .w>span{transform:none;opacity:1;filter:none}.rule{transform:none}.hero h1::after{width:120px}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -503,7 +502,6 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
     <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
   </div>
   <div class="gallery" id="gal"></div>
-  <div class="gal-bar" aria-hidden="true"><i id="galBar"></i></div>
 </section>
 
 <section class="moments">
@@ -577,25 +575,34 @@ footer.site{background:var(--navy2);color:#d9dee6;padding:72px 0 26px;font-size:
   const gal=document.getElementById('gal');
   gal.innerHTML=photos.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar=document.getElementById('galBar');
-  const atEnd=()=>gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-8;
+  gal.insertAdjacentHTML('beforeend',photos.map(([f,c])=>`<figure aria-hidden="true"><img src="img/${f}" alt="" loading="lazy"><figcaption>${c}</figcaption></figure>`).join(''));
+  let pos=0,last=0,gVisible=false,gHold=false,gResume,gManual=0;
+  const half=()=>gal.children[photos.length].offsetLeft-gal.children[0].offsetLeft;
+  const speed=45;
+  const loop=t=>{
+    const dt=last?Math.min(t-last,60):0;last=t;
+    if(gVisible&&!gHold&&!reduce&&t>gManual){
+      pos+=speed*dt/1000;
+      if(pos>=half())pos-=half();
+      gal.scrollLeft=pos;
+    }else pos=gal.scrollLeft;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
   const step=d=>{
     const w=gal.querySelector('figure').offsetWidth+16;
-    if(d>0&&atEnd())gal.scrollTo({left:0});
-    else if(d<0&&gal.scrollLeft<8)gal.scrollTo({left:gal.scrollWidth});
-    else gal.scrollBy({left:d*w});
+    if(d<0&&gal.scrollLeft<w){gal.scrollLeft+=half();}
+    gManual=performance.now()+900;
+    gal.scrollBy({left:d*w,behavior:'smooth'});
   };
-  let gTimer,gVisible=false,gHold=false,gResume;
-  const tick=()=>{bar.classList.remove('run');void bar.offsetWidth;if(gVisible&&!gHold&&!reduce)bar.classList.add('run')};
-  const gRun=()=>{clearInterval(gTimer);tick();if(reduce)return;gTimer=setInterval(()=>{if(gVisible&&!gHold){step(1);tick()}},4000)};
-  const hold=()=>{gHold=true;bar.classList.remove('run');clearTimeout(gResume)};
-  const release=(ms=2500)=>{clearTimeout(gResume);gResume=setTimeout(()=>{gHold=false;gRun()},ms)};
-  document.getElementById('prev').onclick=()=>{step(-1);hold();release(6000)};
-  document.getElementById('next').onclick=()=>{step(1);hold();release(6000)};
-  gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){step(-1);hold();release(6000)}if(e.key==='ArrowRight'){step(1);hold();release(6000)}});
-  gal.addEventListener('mouseenter',hold);gal.addEventListener('mouseleave',()=>release(1200));
-  gal.addEventListener('touchstart',hold,{passive:true});gal.addEventListener('touchend',()=>release(6000));
-  const gio=new IntersectionObserver(es=>{gVisible=es[0].isIntersecting;if(gVisible)gRun();else clearInterval(gTimer)},{threshold:.3});
+  const hold=()=>{gHold=true;clearTimeout(gResume)};
+  const release=(ms=1500)=>{clearTimeout(gResume);gResume=setTimeout(()=>{pos=gal.scrollLeft%half();gHold=false},ms)};
+  document.getElementById('prev').onclick=()=>step(-1);
+  document.getElementById('next').onclick=()=>step(1);
+  gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+  gal.addEventListener('mouseenter',hold);gal.addEventListener('mouseleave',()=>release(600));
+  gal.addEventListener('touchstart',hold,{passive:true});gal.addEventListener('touchend',()=>release(3000));
+  const gio=new IntersectionObserver(es=>{gVisible=es[0].isIntersecting},{threshold:.1});
   gio.observe(gal);
 
   const LOB=`<svg class="lob" viewBox="0 0 40 40" aria-hidden="true">
