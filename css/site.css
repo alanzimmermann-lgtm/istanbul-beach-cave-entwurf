@@ -122,7 +122,8 @@ section{padding:96px 0}
 .arrows button{width:48px;height:48px;border:1px solid var(--navy);background:none;color:var(--navy);font-size:20px;cursor:pointer}
 :root[data-theme=dark] .arrows button{border-color:#fff;color:#fff}
 .arrows button:hover{background:var(--navy);color:#fff}
-.gallery{display:flex;gap:16px;overflow-x:auto;margin-top:40px;padding:0 max(20px,calc((100vw - 1180px)/2 + 20px)) 14px;scrollbar-width:thin}
+.gallery{display:flex;gap:16px;overflow-x:auto;margin-top:40px;padding:0 max(20px,calc((100vw - 1180px)/2 + 20px)) 14px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
 .gallery figure{flex:0 0 auto;width:min(78vw,560px);margin:0;scroll-snap-align:center;position:relative}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .gallery figcaption{font:500 12px var(--sans);text-transform:uppercase;color:var(--soft);padding-top:10px}
@@ -366,7 +367,8 @@ form.card-f .btn{margin-top:24px;cursor:pointer;font-family:var(--sans)}
   .stack-img img:last-child{bottom:-24px;border-width:5px}
   .split{gap:48px}
   .menu h3{font-size:23px}
-  .item{flex-wrap:wrap}
+  .item i{display:none}
+  .item b{flex:1}
   .film .in{padding:80px 20px}
   .gallery figure{width:82vw}
   .moment{min-height:300px}
