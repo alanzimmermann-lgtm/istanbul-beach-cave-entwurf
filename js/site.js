@@ -115,4 +115,12 @@
 
   const film=document.getElementById('film');
   if(film&&reduce){film.removeAttribute('autoplay');film.pause()}
+
+  const hr=document.getElementById('heroReel');
+  if(hr&&reduce){hr.removeAttribute('autoplay');hr.pause()}
+  const reels=document.querySelectorAll('.reel video');
+  if(reels.length&&!reduce){
+    const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.35});
+    reels.forEach(v=>vo.observe(v));
+  }
 }
